@@ -1,0 +1,4149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fatima Hassan | Mechatronics Engineer Portfolio</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #0B1F3A;
+            --secondary: #00D4FF;
+            --accent: #FF8C42;
+            --bg: #111827;
+            --text: #FFFFFF;
+            --text-light: #B0C4DE;
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.10);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            --radius: 20px;
+            --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --emerald: #10B981;
+            --red: #EF4444;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+
+        /* ===== 3D BG ===== */
+        #three-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== LOADER ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--secondary);
+            border-bottom-color: var(--accent);
+            animation: spin 1.2s linear infinite;
+            position: relative;
+        }
+        .loader-ring::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-left-color: var(--secondary);
+            border-right-color: var(--accent);
+            animation: spin 0.8s linear infinite reverse;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .loader-text {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+        .loader-text span {
+            color: var(--secondary);
+        }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(11, 31, 58, 0.92);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .logo i {
+            -webkit-text-fill-color: var(--secondary);
+            font-size: 22px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 40px;
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: var(--glass);
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 26px;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .header-actions .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            padding-top: 100px;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== GLASS CARD ===== */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px;
+            transition: var(--transition);
+        }
+        .glass:hover {
+            border-color: rgba(0, 212, 255, 0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            background: var(--glass);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+        }
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+            border-color: var(--secondary);
+        }
+        .btn-primary:hover {
+            background: #00b8e6;
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .btn-accent:hover {
+            background: #e67a3a;
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(255, 140, 66, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--glass-border);
+        }
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            background: var(--glass);
+        }
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 13px;
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: scale(1.03);
+        }
+        .btn-success {
+            background: var(--emerald);
+            color: #fff;
+            border-color: var(--emerald);
+        }
+        .btn-success:hover {
+            background: #059669;
+            transform: scale(1.03);
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        .section-title {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 50%, var(--text-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-sub {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 640px;
+            margin-bottom: 40px;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--secondary);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.10);
+            color: var(--secondary);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            margin: 3px 4px 3px 0;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        /* ===== HERO ===== */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content .subhead {
+            font-size: 20px;
+            color: var(--text-light);
+            margin: 12px 0 20px;
+            max-width: 520px;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 24px 0 32px;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+        }
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-4px);
+        }
+        .stat-card .num {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .stat-card .label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .profile-frame {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            box-shadow: 0 0 60px rgba(0, 212, 255, 0.15);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--bg);
+            border: 4px solid var(--bg);
+        }
+        .profile-frame .ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--secondary);
+            border-bottom-color: var(--accent);
+            animation: spin 8s linear infinite;
+            pointer-events: none;
+        }
+        .profile-frame .ring2 {
+            animation-duration: 12s;
+            inset: -20px;
+            border-top-color: var(--accent);
+            border-bottom-color: var(--secondary);
+            opacity: 0.4;
+        }
+        .profile-upload-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #fff;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .profile-frame:hover .profile-upload-overlay {
+            display: flex;
+        }
+        .profile-upload-overlay i {
+            font-size: 32px;
+            color: var(--secondary);
+        }
+        .hero-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+        .hero-location i {
+            color: var(--accent);
+        }
+
+        /* ===== QUICK HIGHLIGHTS ===== */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .highlight-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px 18px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .highlight-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+        }
+        .highlight-card i {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .highlight-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .highlight-card p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* ===== DOMAINS ===== */
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .domain-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .domain-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: var(--secondary);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.08);
+        }
+        .domain-card i {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        .domain-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .domain-card p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .about-text p {
+            color: var(--text-light);
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+        .about-text strong {
+            color: #fff;
+        }
+        .edu-timeline {
+            position: relative;
+            padding-left: 28px;
+            border-left: 2px solid var(--secondary);
+        }
+        .edu-item {
+            margin-bottom: 28px;
+        }
+        .edu-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .edu-item .meta {
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .edu-item .desc {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        .pub-mini {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .pub-mini .item {
+            background: var(--glass);
+            border-radius: 12px;
+            padding: 14px 20px;
+            border: 1px solid var(--glass-border);
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+        }
+        .pub-mini .item .num {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .pub-mini .item .lbl {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* ===== EXPERIENCE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+            border-left: 2px solid var(--secondary);
+        }
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .timeline-item:hover {
+            transform: translateX(8px);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 4px var(--secondary);
+            transition: var(--transition);
+        }
+        .timeline-item:hover::before {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 6px var(--secondary);
+        }
+        .timeline-item .date {
+            color: var(--secondary);
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .timeline-item h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .timeline-item .company {
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .timeline-item ul {
+            list-style: none;
+            padding: 0;
+        }
+        .timeline-item ul li {
+            color: var(--text-light);
+            font-size: 14px;
+            padding: 3px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .timeline-item ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        .timeline-item .exp-actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .timeline-item .exp-actions .btn-sm {
+            font-size: 12px;
+            padding: 4px 14px;
+        }
+
+        /* ===== PROJECTS ===== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .project-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        .project-card .thumb {
+            height: 200px;
+            background: linear-gradient(135deg, #1a2a4a, #0a1a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .project-card .body {
+            padding: 22px 24px;
+        }
+        .project-card .body h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .project-card .body p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .project-card .body .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .project-card .body .tags span {
+            background: rgba(0, 212, 255, 0.08);
+            color: var(--secondary);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            border: 1px solid rgba(0, 212, 255, 0.10);
+        }
+        .project-card.featured {
+            grid-column: 1 / -1;
+            border-color: var(--secondary);
+            background: rgba(0, 212, 255, 0.04);
+        }
+        .project-card.featured .thumb {
+            height: 280px;
+        }
+        .project-card .delete-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(239, 68, 68, 0.9);
+            border: none;
+            color: #fff;
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            z-index: 5;
+            backdrop-filter: blur(4px);
+            transition: var(--transition);
+        }
+        .project-card .delete-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+        .project-card:hover .delete-btn {
+            display: flex;
+        }
+        /* project files list */
+        .project-files {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .project-files a {
+            font-size: 12px;
+            background: rgba(0, 212, 255, 0.08);
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.10);
+            color: var(--secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .project-files a:hover {
+            background: rgba(0, 212, 255, 0.15);
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .skill-group h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+        .skill-tag {
+            display: inline-block;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            margin: 4px 6px 4px 0;
+            transition: var(--transition);
+        }
+        .skill-tag:hover {
+            border-color: var(--secondary);
+            background: rgba(0, 212, 255, 0.06);
+            transform: translateY(-2px);
+        }
+        .skill-bar-wrap {
+            margin: 10px 0;
+        }
+        .skill-bar-wrap .label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .skill-bar {
+            height: 6px;
+            background: var(--glass);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .skill-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 1.2s ease;
+        }
+
+        /* ===== AWARDS ===== */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .award-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        .award-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(255, 140, 66, 0.15);
+        }
+        .award-card i {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .award-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .award-card p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .award-card .year {
+            font-size: 12px;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+        .award-card .award-delete {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(239, 68, 68, 0.85);
+            border: none;
+            color: #fff;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+        }
+        .award-card:hover .award-delete {
+            display: flex;
+        }
+        .award-card .award-delete:hover {
+            background: #c0392b;
+        }
+        .award-card .cert-badge {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--secondary);
+            background: rgba(0, 212, 255, 0.10);
+            padding: 2px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+        .community-box {
+            margin-top: 40px;
+            background: var(--glass);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .community-box i {
+            font-size: 40px;
+            color: var(--emerald);
+        }
+        .community-box h4 {
+            font-size: 18px;
+        }
+        .community-box p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* ===== PUBLICATIONS ===== */
+        .pub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+        .pub-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        .pub-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-4px);
+        }
+        .pub-card .status {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .pub-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 6px 0 4px;
+        }
+        .pub-card h4 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .pub-card h4 a:hover {
+            color: var(--secondary);
+        }
+        .pub-card .authors {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        .pub-card .abstract {
+            font-size: 14px;
+            color: var(--text-light);
+            margin: 10px 0;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .pub-card .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 14px;
+        }
+        .pub-card .keywords span {
+            background: rgba(0, 212, 255, 0.06);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--text-light);
+            border: 1px solid var(--glass-border);
+        }
+        .pub-card .pub-delete {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(239, 68, 68, 0.85);
+            border: none;
+            color: #fff;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+        }
+        .pub-card:hover .pub-delete {
+            display: flex;
+        }
+        .pub-card .pub-delete:hover {
+            background: #c0392b;
+        }
+
+        /* ===== CAD GALLERY ===== */
+        .cad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .cad-item {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            color: var(--secondary);
+            cursor: pointer;
+            position: relative;
+        }
+        .cad-item:hover {
+            transform: scale(1.02);
+            border-color: var(--secondary);
+        }
+        .cad-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .cad-item .label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+        }
+        .cad-item .cad-delete {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(239, 68, 68, 0.85);
+            border: none;
+            color: #fff;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            z-index: 2;
+            transition: var(--transition);
+        }
+        .cad-item:hover .cad-delete {
+            display: flex;
+        }
+        .cad-item .cad-delete:hover {
+            background: #c0392b;
+        }
+        .cad-files {
+            position: absolute;
+            bottom: 48px;
+            left: 0;
+            right: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+        .cad-files a {
+            font-size: 10px;
+            color: var(--secondary);
+            background: rgba(0, 212, 255, 0.15);
+            padding: 1px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            text-decoration: none;
+        }
+        .cad-files a:hover {
+            background: rgba(0, 212, 255, 0.3);
+        }
+
+        /* ===== 3D VIEWER ===== */
+        #cad-viewer {
+            margin-top: 20px;
+            background: var(--glass);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            height: 480px;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+        #cad-viewer canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .cad-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .cad-controls .btn {
+            font-size: 13px;
+            padding: 8px 20px;
+        }
+
+        /* ===== EDITABLE TEXT ===== */
+        .editable {
+            transition: all 0.2s ease;
+            outline: none;
+            border-radius: 4px;
+            padding: 2px 4px;
+            margin: -2px -4px;
+        }
+        .editable:focus {
+            outline: 2px dashed var(--secondary);
+            outline-offset: 4px;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 4px;
+        }
+        .edit-mode-active .editable:hover {
+            background: rgba(0, 212, 255, 0.03);
+            cursor: text;
+        }
+        .edit-mode-active .editable {
+            cursor: text;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info .item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .contact-info .item i {
+            font-size: 22px;
+            color: var(--secondary);
+            width: 36px;
+            text-align: center;
+        }
+        .contact-info .item .detail {
+            font-size: 15px;
+        }
+        .contact-info .item .detail .label {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .social-links a,
+        .social-links button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass);
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            transition: var(--transition);
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .social-links a:hover,
+        .social-links button:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            background: rgba(0, 212, 255, 0.06);
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            transition: var(--transition);
+            margin-bottom: 14px;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.06);
+        }
+        .contact-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .contact-form .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 0 24px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(8px);
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-inner p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        .footer-inner .links {
+            display: flex;
+            gap: 20px;
+        }
+        .footer-inner .links a {
+            font-size: 13px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+        .footer-inner .links a:hover {
+            color: var(--secondary);
+        }
+
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal {
+            background: var(--bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+        .modal h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .modal .form-group {
+            margin-bottom: 16px;
+        }
+        .modal .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .modal .form-group input,
+        .modal .form-group textarea,
+        .modal .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+        }
+        .modal .form-group input:focus,
+        .modal .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        .modal .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .modal .file-upload {
+            border: 2px dashed var(--glass-border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .modal .file-upload:hover {
+            border-color: var(--secondary);
+        }
+        .modal .file-upload input {
+            display: none;
+        }
+        .modal .file-list-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .modal .file-list-preview .file-item {
+            background: var(--glass);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--glass-border);
+        }
+        .modal .file-list-preview .file-item .remove-file {
+            cursor: pointer;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .modal .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+        /* ===== AWARD VIEW MODAL (certificate viewer) ===== */
+        .award-view-content {
+            text-align: center;
+        }
+        .award-view-content h2 {
+            margin-bottom: 8px;
+        }
+        .award-view-content .sub {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .award-view-content .cert-image {
+            max-width: 100%;
+            max-height: 60vh;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            object-fit: contain;
+        }
+        .award-view-content .no-cert {
+            padding: 40px 20px;
+            color: var(--text-light);
+            background: var(--glass);
+            border-radius: 12px;
+            border: 1px dashed var(--glass-border);
+        }
+        .award-view-content .no-cert i {
+            font-size: 48px;
+            color: var(--secondary);
+            opacity: 0.4;
+            margin-bottom: 12px;
+        }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-panel {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        .admin-toggle {
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.3);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        .admin-toggle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.5);
+        }
+        .admin-menu {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .admin-menu.show {
+            display: flex;
+        }
+        .admin-menu button {
+            background: var(--glass);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .admin-menu button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--secondary);
+        }
+        .admin-menu .reset-btn {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--red);
+            color: var(--red);
+        }
+        .admin-menu .reset-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            padding: 16px 28px;
+            border-radius: 16px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            text-align: center;
+        }
+        .toast.show {
+            display: flex;
+        }
+        .toast.success {
+            border-color: var(--emerald);
+        }
+        .toast.success i {
+            color: var(--emerald);
+        }
+        .toast.error {
+            border-color: var(--red);
+        }
+        .toast.error i {
+            color: var(--red);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content .subhead {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-card.featured {
+                grid-column: 1;
+            }
+            .skills-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .pub-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal {
+                max-width: 90vw;
+            }
+            #cad-viewer {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: rgba(11, 31, 58, 0.96);
+                backdrop-filter: blur(20px);
+                padding: 20px;
+                border-radius: 16px;
+                border: 1px solid var(--glass-border);
+                margin-top: 12px;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-toggle {
+                display: block;
+            }
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+            .profile-frame {
+                width: 220px;
+                height: 220px;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .domains-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .awards-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .cad-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .community-box {
+                flex-direction: column;
+                text-align: center;
+            }
+            footer .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .admin-panel {
+                bottom: 20px;
+                right: 20px;
+            }
+            .admin-toggle {
+                padding: 12px 16px;
+                font-size: 18px;
+            }
+            .modal {
+                padding: 20px;
+                margin: 10px;
+            }
+            .header-actions {
+                width: 100%;
+            }
+            #cad-viewer {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            .domains-grid {
+                grid-template-columns: 1fr;
+            }
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+            .cad-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-frame {
+                width: 180px;
+                height: 180px;
+            }
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+            .glass {
+                padding: 20px;
+            }
+            .project-card .thumb {
+                height: 150px;
+            }
+            .pub-grid {
+                grid-template-columns: 1fr;
+            }
+            #cad-viewer {
+                height: 220px;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none !important;
+        }
+        .success-msg {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: var(--emerald);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .error-msg {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: var(--red);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+            background: var(--glass);
+            border-radius: var(--radius);
+            border: 1px dashed var(--glass-border);
+        }
+        .empty-state i {
+            font-size: 48px;
+            color: var(--secondary);
+            opacity: 0.4;
+            margin-bottom: 16px;
+        }
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        .empty-state p {
+            font-size: 14px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Edit mode indicator */
+        .edit-indicator {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+            pointer-events: none;
+        }
+        .edit-indicator.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADER ===== -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Loading <span>Portfolio</span></div>
+    </div>
+
+    <!-- ===== 3D BACKGROUND ===== -->
+    <div id="three-bg"></div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done!</span></div>
+
+    <!-- ===== EDIT INDICATOR ===== -->
+    <div class="edit-indicator" id="editIndicator">✏️ Edit Mode Active — Click any text to edit</div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo" data-page="home"><i class="fas fa-microchip"></i> FH</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" data-page="home" class="active">Home</a></li>
+                <li><a href="#" data-page="about">About</a></li>
+                <li><a href="#" data-page="experience">Experience</a></li>
+                <li><a href="#" data-page="projects">Projects</a></li>
+                <li><a href="#" data-page="skills">Skills</a></li>
+                <li><a href="#" data-page="awards">Awards</a></li>
+                <li><a href="#" data-page="publications">Publications</a></li>
+                <li><a href="#" data-page="cad">CAD Gallery</a></li>
+                <li><a href="#" data-page="contact">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="btn btn-sm btn-primary" id="loginNavBtn" style="display: none;"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="btn btn-sm btn-primary" id="downloadCVBtn"><i class="fas fa-download"></i> CV</button>
+                <button class="btn btn-sm btn-outline" id="editToggleBtn"><i class="fas fa-pencil-alt"></i> Edit</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: HOME -->
+    <!-- ============================================================ -->
+    <section class="page active" id="page-home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="badge editable" data-edit-id="hero-badge">Mechatronics Engineer • NUST 2026</div>
+                    <h1>Fatima <span class="editable" data-edit-id="hero-lastname">Hassan</span></h1>
+                    <p class="subhead editable" data-edit-id="hero-subhead">Software &amp; Embedded Systems Engineer | IoT &amp; Robotics Enthusiast</p>
+                    <p style="color:var(--text-light);font-size:16px;max-width:480px;" class="editable" data-edit-id="hero-description">
+                        Mechatronics Engineering graduate (NUST, CGPA 3.14) with hands-on software development experience spanning Python back-end services, REST API integration, embedded systems programming, and IoT automation. Proven ability to deliver production-grade software within cross-functional teams.
+                    </p>
+                    <div class="hero-location">
+                        <i class="fas fa-map-pin"></i> <span class="editable" data-edit-id="hero-location">Multan, Punjab, Pakistan</span>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="downloadCVBtnHome"><i class="fas fa-download"></i> Download CV</button>
+                        <a href="#" class="btn btn-accent" data-page="projects">
+                            <i class="fas fa-code-branch"></i> View Projects
+                        </a>
+                        <a href="#" class="btn btn-outline" data-page="contact">
+                            <i class="fas fa-envelope"></i> Contact Me
+                        </a>
+                    </div>
+                    <div class="hero-stats" id="heroStats">
+                        <div class="stat-card"><div class="num" id="statProjects">0</div><div class="label">Major Projects</div></div>
+                        <div class="stat-card"><div class="num" id="statPubs">0</div><div class="label">Publications</div></div>
+                        <div class="stat-card"><div class="num" id="statExp">0</div><div class="label">Experiences</div></div>
+                        <div class="stat-card"><div class="num">🏆</div><div class="label">Best Design Award</div></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="profile-frame" id="profileFrame">
+                        <div class="ring"></div>
+                        <div class="ring ring2"></div>
+                        <img id="profileImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23111827'/%3E%3Ccircle cx='200' cy='160' r='80' fill='%2300D4FF' opacity='0.25'/%3E%3Ccircle cx='200' cy='160' r='50' fill='%2300D4FF' opacity='0.15'/%3E%3Cpath d='M120 320 Q200 260 280 320' stroke='%2300D4FF' stroke-width='4' fill='none' opacity='0.3'/%3E%3Ctext x='200' y='170' text-anchor='middle' fill='%23FFFFFF' font-size='64' font-family='Inter' font-weight='700'%3EFH%3C/text%3E%3C/svg%3E" alt="Fatima Hassan" />
+                        <div class="profile-upload-overlay" id="profileUploadOverlay">
+                            <i class="fas fa-camera"></i>
+                            <span>Change Photo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Highlights -->
+            <div style="margin-top:60px;">
+                <h2 class="section-title editable" data-edit-id="highlights-title" style="font-size:28px;">🏆 Quick Highlights</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card"><i class="fas fa-trophy"></i><h4 class="editable" data-edit-id="hl1-title">Best Design Award</h4><p class="editable" data-edit-id="hl1-desc">NERC 2025</p></div>
+                    <div class="highlight-card"><i class="fas fa-robot"></i><h4 class="editable" data-edit-id="hl2-title">Competition Robot</h4><p class="editable" data-edit-id="hl2-desc">NERC 2025</p></div>
+                    <div class="highlight-card"><i class="fas fa-microchip"></i><h4 class="editable" data-edit-id="hl3-title">Smart Energy Platform</h4><p class="editable" data-edit-id="hl3-desc">Deployed to Client</p></div>
+                    <div class="highlight-card"><i class="fas fa-book"></i><h4 class="editable" data-edit-id="hl4-title">Research Author</h4><p class="editable" data-edit-id="hl4-desc">3 Publications</p></div>
+                    <div class="highlight-card"><i class="fas fa-cube"></i><h4 class="editable" data-edit-id="hl5-title">3D Modelling Suite</h4><p class="editable" data-edit-id="hl5-desc">SolidWorks + ANSYS</p></div>
+                </div>
+            </div>
+
+            <!-- Engineering Domains -->
+            <div style="margin-top:60px;">
+                <h2 class="section-title editable" data-edit-id="domains-title" style="font-size:28px;">⚙️ Engineering Domains</h2>
+                <div class="domains-grid">
+                    <div class="domain-card"><i class="fas fa-cube"></i><h4 class="editable" data-edit-id="dom1-title">CAD &amp; Simulation</h4><p class="editable" data-edit-id="dom1-desc">SolidWorks, ANSYS, AutoCAD</p></div>
+                    <div class="domain-card"><i class="fas fa-robot"></i><h4 class="editable" data-edit-id="dom2-title">Robotics &amp; Automation</h4><p class="editable" data-edit-id="dom2-desc">ROS, Gazebo, Control Systems</p></div>
+                    <div class="domain-card"><i class="fas fa-microchip"></i><h4 class="editable" data-edit-id="dom3-title">Embedded Systems</h4><p class="editable" data-edit-id="dom3-desc">C/C++, Python, PlatformIO</p></div>
+                    <div class="domain-card"><i class="fas fa-wifi"></i><h4 class="editable" data-edit-id="dom4-title">IoT &amp; Smart Energy</h4><p class="editable" data-edit-id="dom4-desc">Home Assistant, REST APIs</p></div>
+                    <div class="domain-card"><i class="fas fa-code"></i><h4 class="editable" data-edit-id="dom5-title">Software Engineering</h4><p class="editable" data-edit-id="dom5-desc">Python, Git, Backend Services</p></div>
+                    <div class="domain-card"><i class="fas fa-flask"></i><h4 class="editable" data-edit-id="dom6-title">Research &amp; Biomedical</h4><p class="editable" data-edit-id="dom6-desc">Electrochemical Sensors, Piezoelectricity</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: ABOUT -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-about">
+        <div class="container">
+            <span class="badge editable" data-edit-id="about-badge">About Me</span>
+            <h2 class="section-title editable" data-edit-id="about-title">Professional Introduction</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p class="editable" data-edit-id="about-p1">
+                        <strong>Mechatronics Engineering</strong> graduate from the
+                        <strong>National University of Sciences and Technology (NUST)</strong>
+                        (2022–2026) with a CGPA of 3.14 and strong hands-on experience in
+                        <strong>software development, embedded systems, IoT automation, and robotics</strong>.
+                        I have delivered production-grade software, including a commercial smart energy management
+                        platform, and thrive in cross-functional teams that bridge hardware and software.
+                    </p>
+                    <p class="editable" data-edit-id="about-p2">
+                        My expertise spans <strong>Python back-end services, REST API integration, real-time data systems,
+                        and embedded control</strong> — combined with a solid foundation in mechanical design,
+                        simulation, and research. I am passionate about building intelligent systems that
+                        solve real-world problems efficiently.
+                    </p>
+                    <div class="pub-mini">
+                        <div class="item"><div class="num editable" data-edit-id="about-pub1">3</div><div class="lbl editable" data-edit-id="about-pub1-label">Research Publications</div></div>
+                        <div class="item"><div class="num editable" data-edit-id="about-pub2">1</div><div class="lbl editable" data-edit-id="about-pub2-label">Accepted (IJBET)</div></div>
+                        <div class="item"><div class="num editable" data-edit-id="about-cgpa">3.14</div><div class="lbl editable" data-edit-id="about-cgpa-label">CGPA</div></div>
+                    </div>
+                </div>
+                <div class="edu-timeline">
+                    <div class="edu-item">
+                        <h4 class="editable" data-edit-id="edu-title">B.E. Mechatronics Engineering</h4>
+                        <div class="meta editable" data-edit-id="edu-meta">National University of Sciences and Technology (NUST) • 2022–2026</div>
+                        <div class="desc editable" data-edit-id="edu-desc">CGPA: 3.14</div>
+                    </div>
+                    <div class="edu-item">
+                        <h4 class="editable" data-edit-id="edu-fsc">Higher Secondary (FSc)</h4>
+                        <div class="meta editable" data-edit-id="edu-fsc-meta">Kips College, Multan • 2020–2022</div>
+                        <div class="desc editable" data-edit-id="edu-fsc-desc">991/1100</div>
+                    </div>
+                    <div class="edu-item">
+                        <h4 class="editable" data-edit-id="edu-olevel">O-Levels</h4>
+                        <div class="meta editable" data-edit-id="edu-olevel-meta">Bloomfield Hall School, Multan • 2018–2020</div>
+                        <div class="desc editable" data-edit-id="edu-olevel-desc">2 A*, 4 As, 1 B, 1 C</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: EXPERIENCE -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-experience">
+        <div class="container">
+            <span class="badge editable" data-edit-id="exp-badge">Experience</span>
+            <h2 class="section-title editable" data-edit-id="exp-title">Professional Journey</h2>
+            <div class="section-actions">
+                <button class="btn btn-primary btn-sm" id="addExpBtn"><i class="fas fa-plus"></i> Add Experience</button>
+            </div>
+            <div class="timeline" id="experienceTimeline"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: PROJECTS -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-projects">
+        <div class="container">
+            <span class="badge editable" data-edit-id="proj-badge">Projects</span>
+            <h2 class="section-title editable" data-edit-id="proj-title">Selected Engineering Projects</h2>
+            <div class="section-actions">
+                <button class="btn btn-primary btn-sm" id="addProjectBtn"><i class="fas fa-plus"></i> Add Project</button>
+            </div>
+            <div id="projectsContainer">
+                <div class="project-grid" id="projectGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: SKILLS -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-skills">
+        <div class="container">
+            <span class="badge editable" data-edit-id="skills-badge">Skills &amp; Expertise</span>
+            <h2 class="section-title editable" data-edit-id="skills-title">Technical Competencies</h2>
+            <div class="skills-wrapper">
+                <div>
+                    <div class="skill-group">
+                        <h4 class="editable" data-edit-id="skills-tech-title">🛠️ Technical Skills</h4>
+                        <div id="skillsTagContainer">
+                            <span class="skill-tag editable" data-edit-id="skill-tag1">Python</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag2">C++</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag3">C</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag4">Git / GitHub</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag5">VS Code</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag6">PlatformIO</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag7">LabVIEW</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag8">REST APIs</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag9">HTTP / mDNS</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag10">Home Assistant</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag11">ROS / Gazebo</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag12">MATLAB / Simulink</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag13">CoppeliaSim</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag14">Proteus</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag15">ANSYS</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag16">SolidWorks</span>
+                            <span class="skill-tag editable" data-edit-id="skill-tag17">AutoCAD</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="skill-group">
+                        <h4 class="editable" data-edit-id="skills-core-title">⭐ Core Competencies</h4>
+                        <div style="display:flex;flex-direction:column;gap:12px;" id="skillBarsContainer">
+                            <div class="skill-bar-wrap"><div class="label"><span class="editable" data-edit-id="skill-bar1-label">Embedded Systems &amp; IoT</span><span class="editable" data-edit-id="skill-bar1-pct">90%</span></div><div class="skill-bar"><div class="fill" style="width:90%;"></div></div></div>
+                            <div class="skill-bar-wrap"><div class="label"><span class="editable" data-edit-id="skill-bar2-label">Python Back‑end Development</span><span class="editable" data-edit-id="skill-bar2-pct">85%</span></div><div class="skill-bar"><div class="fill" style="width:85%;"></div></div></div>
+                            <div class="skill-bar-wrap"><div class="label"><span class="editable" data-edit-id="skill-bar3-label">CAD &amp; Simulation (SolidWorks, ANSYS)</span><span class="editable" data-edit-id="skill-bar3-pct">88%</span></div><div class="skill-bar"><div class="fill" style="width:88%;"></div></div></div>
+                            <div class="skill-bar-wrap"><div class="label"><span class="editable" data-edit-id="skill-bar4-label">Robotics &amp; Automation</span><span class="editable" data-edit-id="skill-bar4-pct">80%</span></div><div class="skill-bar"><div class="fill" style="width:80%;"></div></div></div>
+                            <div class="skill-bar-wrap"><div class="label"><span class="editable" data-edit-id="skill-bar5-label">Real‑time Systems &amp; Control</span><span class="editable" data-edit-id="skill-bar5-pct">82%</span></div><div class="skill-bar"><div class="fill" style="width:82%;"></div></div></div>
+                            <div class="skill-bar-wrap"><div class="label"><span class="editable" data-edit-id="skill-bar6-label">Research &amp; Technical Writing</span><span class="editable" data-edit-id="skill-bar6-pct">85%</span></div><div class="skill-bar"><div class="fill" style="width:85%;"></div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: AWARDS -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-awards">
+        <div class="container">
+            <span class="badge editable" data-edit-id="awards-badge">Awards &amp; Achievements</span>
+            <h2 class="section-title editable" data-edit-id="awards-title">Recognition</h2>
+            <div class="section-actions">
+                <button class="btn btn-primary btn-sm" id="addAwardBtn"><i class="fas fa-plus"></i> Add Award</button>
+            </div>
+            <div class="awards-grid" id="awardsGrid"></div>
+            <div class="community-box">
+                <i class="fas fa-hands-helping"></i>
+                <div>
+                    <h4 class="editable" data-edit-id="community-title">Community Service</h4>
+                    <p class="editable" data-edit-id="community-desc">Organized donation of <strong>18 book sets</strong> for underprivileged students.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: PUBLICATIONS -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-publications">
+        <div class="container">
+            <span class="badge editable" data-edit-id="pub-badge">Research</span>
+            <h2 class="section-title editable" data-edit-id="pub-title">Publications</h2>
+            <div class="section-actions">
+                <button class="btn btn-primary btn-sm" id="addPubBtn"><i class="fas fa-plus"></i> Add Publication</button>
+            </div>
+            <div class="pub-grid" id="pubGrid"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: CAD GALLERY (with 3D Viewer) -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-cad">
+        <div class="container">
+            <span class="badge editable" data-edit-id="cad-badge">CAD &amp; Design</span>
+            <h2 class="section-title editable" data-edit-id="cad-title">3D Design Gallery</h2>
+            <p class="section-sub editable" data-edit-id="cad-sub">Interactive 3D model viewer — click and drag to rotate, scroll to zoom.</p>
+
+            <!-- 3D Viewer -->
+            <div id="cad-viewer"></div>
+            <div class="cad-controls">
+                <button class="btn btn-sm btn-outline" onclick="resetCadView()"><i class="fas fa-undo"></i> Reset</button>
+                <button class="btn btn-sm btn-outline" onclick="toggleCadRotation()"><i class="fas fa-sync"></i> Toggle Rotation</button>
+            </div>
+
+            <div style="margin-top:40px;">
+                <div class="section-actions">
+                    <button class="btn btn-primary btn-sm" id="addCADBtn"><i class="fas fa-plus"></i> Add CAD Project</button>
+                </div>
+                <div class="cad-grid" id="cadGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: CONTACT -->
+    <!-- ============================================================ -->
+    <section class="page" id="page-contact">
+        <div class="container">
+            <span class="badge editable" data-edit-id="contact-badge">Get in Touch</span>
+            <h2 class="section-title editable" data-edit-id="contact-title">Contact Me</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="item"><i class="fas fa-user"></i><div><div class="label editable" data-edit-id="contact-name-label">Name</div><div class="detail editable" data-edit-id="contact-name">Fatima Hassan</div></div></div>
+                    <div class="item"><i class="fas fa-envelope"></i><div><div class="label editable" data-edit-id="contact-email-label">Email</div><div class="detail editable" data-edit-id="contact-email"><a href="mailto:fatimahassan7767@gmail.com">fatimahassan7767@gmail.com</a></div></div></div>
+                    <div class="item"><i class="fas fa-phone"></i><div><div class="label editable" data-edit-id="contact-phone-label">Phone</div><div class="detail editable" data-edit-id="contact-phone">+92 3051468544</div></div></div>
+                    <div class="item"><i class="fas fa-map-pin"></i><div><div class="label editable" data-edit-id="contact-location-label">Location</div><div class="detail editable" data-edit-id="contact-location">Multan, Punjab, Pakistan</div></div></div>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/fatima-hassan-9a05a5382" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/Fhassan7767" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                        <button class="btn btn-outline btn-sm" id="cvDownloadSocial" style="display:inline-flex;"><i class="fas fa-download"></i> CV</button>
+                    </div>
+                </div>
+                <div>
+                    <form class="contact-form" onsubmit="event.preventDefault();showToast('Message sent! I\'ll get back to you soon.','success');">
+                        <input type="text" placeholder="Your Name" required />
+                        <input type="email" placeholder="Your Email" required />
+                        <input type="text" placeholder="Subject" />
+                        <textarea placeholder="Your Message..." required></textarea>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <p class="editable" data-edit-id="footer-text">&copy; 2026 Fatima Hassan — Mechatronics Engineer</p>
+                <div class="links">
+                    <a href="#" data-page="home" class="editable" data-edit-id="footer-link1">Home</a>
+                    <a href="#" data-page="about" class="editable" data-edit-id="footer-link2">About</a>
+                    <a href="#" data-page="projects" class="editable" data-edit-id="footer-link3">Projects</a>
+                    <a href="#" data-page="contact" class="editable" data-edit-id="footer-link4">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== ADMIN PANEL ===== -->
+    <div class="admin-panel">
+        <button class="admin-toggle" id="adminToggle" title="Admin Panel"><i class="fas fa-cog"></i> Admin</button>
+        <div class="admin-menu" id="adminMenu">
+            <button id="manageCVBtn"><i class="fas fa-file-pdf"></i> Upload CV</button>
+            <button id="manageProfileBtn"><i class="fas fa-user-circle"></i> Profile Photo</button>
+            <button id="manageProjectsBtn"><i class="fas fa-project-diagram"></i> Manage Projects</button>
+            <button id="manageExperienceBtn"><i class="fas fa-briefcase"></i> Manage Experience</button>
+            <button id="managePublicationsBtn"><i class="fas fa-book"></i> Manage Publications</button>
+            <button id="manageCADBtn"><i class="fas fa-cube"></i> Manage CAD</button>
+            <button id="manageAwardsBtn"><i class="fas fa-trophy"></i> Manage Awards</button>
+            <button class="reset-btn" id="resetAllBtn"><i class="fas fa-undo-alt"></i> Reset All Data</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODALS -->
+    <!-- ============================================================ -->
+    <!-- CV Upload Modal -->
+    <div class="modal-overlay" id="cvModal">
+        <div class="modal">
+            <h2><i class="fas fa-file-pdf"></i> Upload CV / Resume</h2>
+            <div id="cvStatus"></div>
+            <div class="form-group">
+                <label>Upload PDF CV (Max 10MB)</label>
+                <div class="file-upload" id="cvFileUpload">
+                    <i class="fas fa-file-pdf" style="font-size:32px;color:var(--secondary);"></i>
+                    <p style="margin-top:8px;color:var(--text-light);">Click to upload your CV</p>
+                    <input type="file" accept=".pdf" id="cvFileInput" />
+                </div>
+                <div id="cvPreview" style="margin-top:16px;"></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal('cvModal')">Close</button>
+                <button type="button" class="btn btn-success" id="saveCVBtn"><i class="fas fa-save"></i> Save CV</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Photo Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal">
+            <h2><i class="fas fa-user-circle"></i> Update Profile Photo</h2>
+            <div class="form-group">
+                <label>Upload Image (JPG, PNG, WebP)</label>
+                <div class="file-upload" id="profileFileUpload">
+                    <i class="fas fa-image" style="font-size:32px;color:var(--secondary);"></i>
+                    <p style="margin-top:8px;color:var(--text-light);">Click to upload your photo</p>
+                    <input type="file" accept="image/*" id="profileFileInput" />
+                </div>
+                <div id="profilePreview" style="margin-top:16px;text-align:center;"></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal('profileModal')">Close</button>
+                <button type="button" class="btn btn-success" id="saveProfileBtn"><i class="fas fa-save"></i> Save Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Form Modal -->
+    <div class="modal-overlay" id="expFormModal">
+        <div class="modal">
+            <h2 id="expFormTitle">Add Experience</h2>
+            <form id="expForm">
+                <input type="hidden" id="expFormId" />
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text" id="expFormTitleInput" required />
+                </div>
+                <div class="form-group">
+                    <label>Company / Organization *</label>
+                    <input type="text" id="expFormCompany" required />
+                </div>
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="text" id="expFormStart" placeholder="e.g. Sep 2025 or 2025-09-15" />
+                </div>
+                <div class="form-group">
+                    <label>End Date (or "Present")</label>
+                    <input type="text" id="expFormEnd" placeholder="e.g. Jul 2026 or 2026-07-15 or Present" />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="expFormDesc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Key Responsibilities (one per line)</label>
+                    <textarea id="expFormItems" rows="4" placeholder="Built a vendor-neutral smart energy platform&#10;Integrated IoT sensors..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('expFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Experience</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Form Modal (UPDATED with multiple files) -->
+    <div class="modal-overlay" id="projectFormModal">
+        <div class="modal">
+            <h2 id="projectFormTitle">Add Project</h2>
+            <form id="projectForm">
+                <input type="hidden" id="projectFormId" />
+                <div class="form-group">
+                    <label>Project Title *</label>
+                    <input type="text" id="projectFormTitleInput" required />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="projectFormDesc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="projectFormTags" placeholder="Python, IoT, Robotics" />
+                </div>
+                <div class="form-group">
+                    <label>Featured</label>
+                    <select id="projectFormFeatured">
+                        <option value="false">No</option>
+                        <option value="true">Yes (featured)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Cover Image</label>
+                    <div class="file-upload" id="projectThumbUpload">
+                        <i class="fas fa-image" style="font-size:32px;color:var(--secondary);"></i>
+                        <p style="margin-top:8px;color:var(--text-light);">Click to upload cover image</p>
+                        <input type="file" accept="image/*" id="projectThumbInput" />
+                    </div>
+                    <div id="projectThumbPreview" style="margin-top:8px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Additional Files (any type, e.g., .sldprt, .stp, .zip, .pdf)</label>
+                    <div class="file-upload" id="projectFilesUpload">
+                        <i class="fas fa-file" style="font-size:32px;color:var(--secondary);"></i>
+                        <p style="margin-top:8px;color:var(--text-light);">Click to upload multiple files</p>
+                        <input type="file" multiple id="projectFilesInput" />
+                    </div>
+                    <div id="projectFilesPreview" class="file-list-preview"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('projectFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Award Form Modal -->
+    <div class="modal-overlay" id="awardFormModal">
+        <div class="modal">
+            <h2 id="awardFormTitle">Add Award</h2>
+            <form id="awardForm">
+                <input type="hidden" id="awardFormId" />
+                <div class="form-group">
+                    <label>Award Name/Title *</label>
+                    <input type="text" id="awardFormNameInput" placeholder="Best Engineering Design" required />
+                </div>
+                <div class="form-group">
+                    <label>Issuer/Organization</label>
+                    <input type="text" id="awardFormIssuerInput" placeholder="NERC, Company, etc." />
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="awardFormDateInput" />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="awardFormDescInput" rows="3" placeholder="Award description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Award Image/Certificate</label>
+                    <div class="file-upload" id="awardFormUpload">
+                        <i class="fas fa-image" style="font-size:32px;color:var(--secondary);"></i>
+                        <p style="margin-top:8px;color:var(--text-light);">Click to upload certificate</p>
+                        <input type="file" accept="image/*,.pdf" id="awardFormInput" />
+                    </div>
+                    <div class="file-list-preview" id="awardFormPreview"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('awardFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Award</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== AWARD VIEW MODAL (Certificate Viewer) ===== -->
+    <div class="modal-overlay" id="awardViewModal">
+        <div class="modal">
+            <div class="award-view-content">
+                <h2 id="awardViewTitle">🏆 Award Certificate</h2>
+                <div class="sub" id="awardViewSub">Issuer • Date</div>
+                <div id="awardViewBody">
+                    <div class="no-cert">
+                        <i class="fas fa-image"></i>
+                        <p>No certificate uploaded for this award.</p>
+                    </div>
+                </div>
+                <div class="modal-actions" style="justify-content:center;margin-top:20px;">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('awardViewModal')">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Publication Form Modal -->
+    <div class="modal-overlay" id="pubFormModal">
+        <div class="modal">
+            <h2 id="pubFormTitle">Add Publication</h2>
+            <form id="pubForm">
+                <input type="hidden" id="pubFormId" />
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="pubFormTitleInput" required />
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="pubFormStatus">
+                        <option value="Published">Published</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="In Progress">In Progress</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Authors</label>
+                    <input type="text" id="pubFormAuthors" placeholder="e.g. Co-author, Lead author" />
+                </div>
+                <div class="form-group">
+                    <label>Journal / Conference</label>
+                    <input type="text" id="pubFormJournal" placeholder="e.g. Scientific Reports" />
+                </div>
+                <div class="form-group">
+                    <label>Publication Date</label>
+                    <input type="text" id="pubFormDate" placeholder="e.g. 2024" />
+                </div>
+                <div class="form-group">
+                    <label>DOI / URL</label>
+                    <input type="text" id="pubFormDOI" placeholder="https://doi.org/..." />
+                </div>
+                <div class="form-group">
+                    <label>Abstract</label>
+                    <textarea id="pubFormAbstract" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Keywords (comma separated)</label>
+                    <input type="text" id="pubFormKeywords" placeholder="Electrochemical, Sarcosine, Biomedical" />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('pubFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Publication</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CAD Form Modal (UPDATED with multiple file upload) -->
+    <div class="modal-overlay" id="cadFormModal">
+        <div class="modal">
+            <h2 id="cadFormTitle">Add CAD Project</h2>
+            <form id="cadForm">
+                <input type="hidden" id="cadFormId" />
+                <div class="form-group">
+                    <label>Project Name *</label>
+                    <input type="text" id="cadFormName" required />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="cadFormDesc" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Software Used</label>
+                    <input type="text" id="cadFormSoftware" placeholder="e.g. SolidWorks, CATIA, Fusion 360" />
+                </div>
+                <div class="form-group">
+                    <label>Thumbnail Image</label>
+                    <div class="file-upload" id="cadThumbUpload">
+                        <i class="fas fa-image" style="font-size:32px;color:var(--secondary);"></i>
+                        <p style="margin-top:8px;color:var(--text-light);">Click to upload thumbnail</p>
+                        <input type="file" accept="image/*" id="cadThumbInput" />
+                    </div>
+                    <div id="cadThumbPreview" style="margin-top:8px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Project Files (any type, e.g., .sldprt, .stp, .zip, .pdf)</label>
+                    <div class="file-upload" id="cadFilesUpload">
+                        <i class="fas fa-file" style="font-size:32px;color:var(--secondary);"></i>
+                        <p style="margin-top:8px;color:var(--text-light);">Click to upload multiple files</p>
+                        <input type="file" multiple id="cadFilesInput" />
+                    </div>
+                    <div id="cadFilesPreview" class="file-list-preview"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('cadFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save CAD Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- Three.js + OrbitControls -->
+    <!-- ============================================================ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // =====================================================================
+        // CONFIGURATION
+        // =====================================================================
+        const API_BASE = 'http://localhost:5000/api';
+        let currentToken = null;
+        let isAdmin = false;
+
+        // =====================================================================
+        // TOAST SYSTEM
+        // =====================================================================
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMsg');
+            toast.className = 'toast show ' + type;
+            msgEl.textContent = msg;
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // =====================================================================
+        // LOADER
+        // =====================================================================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hide');
+                if (document.getElementById('page-cad').classList.contains('active')) {
+                    setTimeout(initCadViewer, 400);
+                }
+            }, 800);
+        });
+
+        // =====================================================================
+        // AUTH & LOGIN
+        // =====================================================================
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                currentToken = token;
+                fetch(`${API_BASE}/auth/verify`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.valid) {
+                        isAdmin = true;
+                    } else {
+                        localStorage.removeItem('token');
+                        isAdmin = false;
+                        currentToken = null;
+                    }
+                    updateUIBasedOnAuth();
+                })
+                .catch(() => {
+                    localStorage.removeItem('token');
+                    isAdmin = false;
+                    currentToken = null;
+                    updateUIBasedOnAuth();
+                });
+            } else {
+                isAdmin = false;
+                currentToken = null;
+                updateUIBasedOnAuth();
+            }
+        }
+
+        function updateUIBasedOnAuth() {
+            document.getElementById('loginNavBtn').style.display = isAdmin ? 'none' : 'inline-flex';
+            document.getElementById('editToggleBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+            document.querySelectorAll('.section-actions .btn-primary').forEach(btn => {
+                if (['addExpBtn', 'addProjectBtn', 'addAwardBtn', 'addPubBtn', 'addCADBtn'].includes(btn.id)) {
+                    btn.style.display = isAdmin ? 'inline-flex' : 'none';
+                }
+            });
+            if (document.getElementById('page-experience').classList.contains('active')) renderExperience();
+            if (document.getElementById('page-projects').classList.contains('active')) renderProjects();
+            if (document.getElementById('page-awards').classList.contains('active')) renderAwards();
+            if (document.getElementById('page-publications').classList.contains('active')) renderPublications();
+            if (document.getElementById('page-cad').classList.contains('active')) renderCAD();
+        }
+
+        function promptLogin() {
+            const email = prompt("Enter your admin email:");
+            if (!email) return;
+            const password = prompt("Enter your password:");
+            if (!password) return;
+            performLogin(email, password);
+        }
+
+        async function performLogin(email, password) {
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Login failed', 'error');
+                    return false;
+                }
+                currentToken = data.token;
+                localStorage.setItem('token', data.token);
+                isAdmin = true;
+                updateUIBasedOnAuth();
+                showToast('Logged in successfully!', 'success');
+                loadAllData();
+                return true;
+            } catch (e) {
+                showToast('Connection error', 'error');
+                return false;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            currentToken = null;
+            isAdmin = false;
+            updateUIBasedOnAuth();
+            showToast('Logged out', 'success');
+            loadAllData();
+        }
+
+        // =====================================================================
+        // THREE.JS BACKGROUND
+        // =====================================================================
+        (function initThreeBg() {
+            const container = document.getElementById('three-bg');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const count = 1800;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+            const sizes = new Float32Array(count);
+
+            const color1 = new THREE.Color('#00D4FF');
+            const color2 = new THREE.Color('#FF8C42');
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 40;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 30;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
+                const mix = Math.random();
+                const c = color1.clone().lerp(color2, mix);
+                colors[i * 3] = c.r;
+                colors[i * 3 + 1] = c.g;
+                colors[i * 3 + 2] = c.b;
+                sizes[i] = Math.random() * 0.3 + 0.05;
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const material = new THREE.PointsMaterial({
+                size: 0.12,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7,
+                blending: THREE.AdditiveBlending,
+                sizeAttenuation: true,
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            camera.position.z = 22;
+            camera.position.y = 2;
+
+            let time = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                time += 0.001;
+                particles.rotation.y += 0.0002;
+                particles.rotation.x = Math.sin(time * 0.1) * 0.02;
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+        })();
+
+        // =====================================================================
+        // NAVIGATION
+        // =====================================================================
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const pages = {
+            home: document.getElementById('page-home'),
+            about: document.getElementById('page-about'),
+            experience: document.getElementById('page-experience'),
+            projects: document.getElementById('page-projects'),
+            skills: document.getElementById('page-skills'),
+            awards: document.getElementById('page-awards'),
+            publications: document.getElementById('page-publications'),
+            cad: document.getElementById('page-cad'),
+            contact: document.getElementById('page-contact'),
+        };
+
+        function navigateTo(pageId) {
+            Object.values(pages).forEach(p => p.classList.remove('active'));
+            if (pages[pageId]) pages[pageId].classList.add('active');
+            navLinks.forEach(a => a.classList.toggle('active', a.dataset.page === pageId));
+            document.getElementById('navLinks').classList.remove('open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageId === 'skills') initSkillBars();
+            if (pageId === 'projects') renderProjects();
+            if (pageId === 'experience') renderExperience();
+            if (pageId === 'publications') renderPublications();
+            if (pageId === 'cad') {
+                renderCAD();
+                setTimeout(initCadViewer, 300);
+            }
+            if (pageId === 'awards') renderAwards();
+            updateStats();
+        }
+
+        navLinks.forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo(a.dataset.page);
+            });
+        });
+        document.querySelector('.logo').addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo('home');
+        });
+        document.querySelectorAll('[data-page]').forEach(el => {
+            if (el.tagName === 'A' && el.dataset.page) {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigateTo(el.dataset.page);
+                });
+            }
+        });
+        document.getElementById('navToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+        window.addEventListener('scroll', () => {
+            document.querySelector('header').classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // =====================================================================
+        // SKILL BARS
+        // =====================================================================
+        let skillBarsInit = false;
+
+        function initSkillBars() {
+            if (skillBarsInit) return;
+            const fills = document.querySelectorAll('.skill-bar .fill');
+            fills.forEach(fill => {
+                const w = fill.style.width;
+                fill.style.width = '0%';
+                setTimeout(() => { fill.style.width = w; }, 200);
+            });
+            skillBarsInit = true;
+        }
+
+        // =====================================================================
+        // EDITABLE TEXT
+        // =====================================================================
+        let editMode = false;
+
+        function loadEditableTexts() {
+            document.querySelectorAll('.editable').forEach(el => {
+                const key = el.dataset.editId;
+                if (key) {
+                    const saved = localStorage.getItem('edit_' + key);
+                    if (saved !== null) {
+                        el.textContent = saved;
+                    }
+                }
+            });
+        }
+
+        function saveEditableText(el) {
+            const key = el.dataset.editId;
+            if (key) {
+                localStorage.setItem('edit_' + key, el.textContent);
+            }
+        }
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            document.body.classList.toggle('edit-mode-active', editMode);
+            document.getElementById('editIndicator').classList.toggle('show', editMode);
+            const editBtn = document.getElementById('editToggleBtn');
+            editBtn.innerHTML = editMode ? '<i class="fas fa-check"></i> Done' : '<i class="fas fa-pencil-alt"></i> Edit';
+            document.querySelectorAll('.editable').forEach(el => {
+                if (editMode) {
+                    el.contentEditable = true;
+                    el.addEventListener('blur', () => saveEditableText(el));
+                    el.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            el.blur();
+                        }
+                    });
+                } else {
+                    el.contentEditable = false;
+                }
+            });
+            if (!editMode) {
+                document.querySelectorAll('.editable').forEach(el => saveEditableText(el));
+            }
+            showToast(editMode ? 'Edit mode enabled' : 'Edit mode disabled', 'success');
+        }
+
+        document.getElementById('editToggleBtn').addEventListener('click', toggleEditMode);
+
+        // =====================================================================
+        // PROFILE & CV
+        // =====================================================================
+        function loadProfile() {
+            fetch(`${API_BASE}/profile`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.profile_image_url) {
+                        document.getElementById('profileImage').src = data.profile_image_url;
+                    }
+                })
+                .catch(console.error);
+        }
+
+        function uploadProfileImage(base64Data) {
+            if (!currentToken) { showToast('Please login first', 'error'); return; }
+            fetch(`${API_BASE}/profile`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${currentToken}`
+                },
+                body: JSON.stringify({ profileImage: base64Data })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('profileImage').src = data.profile.profile_image_url;
+                    showToast('Profile photo updated!', 'success');
+                } else {
+                    showToast('Update failed', 'error');
+                }
+            })
+            .catch(() => showToast('Error uploading', 'error'));
+        }
+
+        document.getElementById('profileUploadOverlay').addEventListener('click', () => {
+            openModal('profileModal');
+        });
+
+        document.getElementById('profileFileUpload').addEventListener('click', () => {
+            document.getElementById('profileFileInput').click();
+        });
+
+        document.getElementById('profileFileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('profilePreview').innerHTML =
+                    `<img src="${ev.target.result}" style="max-width:200px;max-height:200px;border-radius:50%;border:2px solid var(--secondary);" />`;
+                document.getElementById('saveProfileBtn').dataset.tempData = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('saveProfileBtn').addEventListener('click', () => {
+            const data = document.getElementById('saveProfileBtn').dataset.tempData;
+            if (!data) { showToast('Please select an image first.', 'error'); return; }
+            uploadProfileImage(data);
+            closeModal('profileModal');
+        });
+
+        let cvData = null;
+
+        function loadCV() {
+            fetch(`${API_BASE}/cv`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.download_url) {
+                        cvData = { url: data.download_url };
+                    }
+                })
+                .catch(console.error);
+        }
+
+        function downloadCV() {
+            if (cvData && cvData.url) {
+                window.open(cvData.url, '_blank');
+            } else {
+                showToast('No CV uploaded yet', 'error');
+            }
+        }
+
+        document.getElementById('downloadCVBtn').addEventListener('click', downloadCV);
+        document.getElementById('downloadCVBtnHome').addEventListener('click', downloadCV);
+        if (document.getElementById('cvDownloadSocial')) {
+            document.getElementById('cvDownloadSocial').addEventListener('click', downloadCV);
+        }
+
+        document.getElementById('cvFileUpload').addEventListener('click', () => {
+            document.getElementById('cvFileInput').click();
+        });
+
+        document.getElementById('cvFileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('File too large! Max 10MB.', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('cvPreview').innerHTML =
+                    `<div class="success-msg"><i class="fas fa-check-circle"></i> ${file.name} selected</div>`;
+                document.getElementById('saveCVBtn').dataset.file = ev.target.result;
+                document.getElementById('saveCVBtn').dataset.name = file.name;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('saveCVBtn').addEventListener('click', async () => {
+            const fileData = document.getElementById('saveCVBtn').dataset.file;
+            const fileName = document.getElementById('saveCVBtn').dataset.name;
+            if (!fileData) { showToast('No file selected.', 'error'); return; }
+            if (!currentToken) { showToast('Please login first', 'error'); return; }
+            try {
+                const blob = await (await fetch(fileData)).blob();
+                const formData = new FormData();
+                formData.append('cvFile', blob, fileName);
+                const res = await fetch(`${API_BASE}/cv`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${currentToken}` },
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    cvData = { url: data.cv.download_url };
+                    showToast('CV uploaded!', 'success');
+                    closeModal('cvModal');
+                } else {
+                    showToast('Upload failed', 'error');
+                }
+            } catch (err) {
+                showToast('Error uploading CV', 'error');
+            }
+        });
+
+        // =====================================================================
+        // EXPERIENCE
+        // =====================================================================
+        let experienceData = [];
+
+        function loadExperience() {
+            fetch(`${API_BASE}/experience`)
+                .then(res => res.json())
+                .then(data => {
+                    experienceData = data || [];
+                    renderExperience();
+                    updateStats();
+                })
+                .catch(console.error);
+        }
+
+        function renderExperience() {
+            const container = document.getElementById('experienceTimeline');
+            if (!container) return;
+            if (experienceData.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-briefcase"></i><h3>No Experiences Yet</h3><p>Click "Add Experience" to start building your professional journey.</p></div>`;
+                return;
+            }
+            let html = '';
+            experienceData.forEach((exp) => {
+                let itemsArray = exp.items || [];
+                if (!itemsArray || itemsArray.length === 0) {
+                    if (exp.responsibilities && typeof exp.responsibilities === 'string' && exp.responsibilities.trim()) {
+                        itemsArray = exp.responsibilities.split('\n').filter(s => s.trim());
+                    }
+                }
+                const itemsHtml = itemsArray && itemsArray.length > 0 ? itemsArray.map(item => `<li>${item}</li>`).join('') : '';
+                const dateStr = exp.start_date || '';
+                const endStr = exp.end_date || '';
+                const dateDisplay = dateStr + (endStr ? ' – ' + endStr : '');
+                html += `
+                    <div class="timeline-item" data-id="${exp.id}">
+                        <div class="date">${dateDisplay}</div>
+                        <h3>${exp.title}</h3>
+                        <div class="company">${exp.company}</div>
+                        <ul>${itemsHtml}</ul>
+                        <div class="exp-actions">
+                            ${isAdmin ? `<button class="btn btn-sm btn-outline" onclick="editExperience('${exp.id}')"><i class="fas fa-edit"></i> Edit</button>` : ''}
+                            ${isAdmin ? `<button class="btn btn-sm btn-danger" onclick="deleteExperience('${exp.id}')"><i class="fas fa-trash"></i> Delete</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function editExperience(id) {
+            const exp = experienceData.find(e => e.id === id);
+            if (!exp) return;
+            document.getElementById('expFormTitle').textContent = 'Edit Experience';
+            document.getElementById('expFormId').value = exp.id;
+            document.getElementById('expFormTitleInput').value = exp.title || '';
+            document.getElementById('expFormCompany').value = exp.company || '';
+            document.getElementById('expFormStart').value = exp.start_date || '';
+            document.getElementById('expFormEnd').value = exp.end_date || '';
+            document.getElementById('expFormDesc').value = exp.description || '';
+            const items = exp.items || (exp.responsibilities && typeof exp.responsibilities === 'string' ? exp.responsibilities
+                .split('\n') : []);
+            document.getElementById('expFormItems').value = items.join('\n');
+            openModal('expFormModal');
+        }
+
+        function deleteExperience(id) {
+            if (!confirm('Delete this experience?')) return;
+            if (!currentToken) { showToast('Login required', 'error'); return; }
+            fetch(`${API_BASE}/experience/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${currentToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Deleted', 'success');
+                    loadExperience();
+                } else {
+                    showToast('Delete failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        }
+
+        document.getElementById('addExpBtn').addEventListener('click', () => {
+            document.getElementById('expFormTitle').textContent = 'Add Experience';
+            document.getElementById('expFormId').value = '';
+            document.getElementById('expFormTitleInput').value = '';
+            document.getElementById('expFormCompany').value = '';
+            document.getElementById('expFormStart').value = '';
+            document.getElementById('expFormEnd').value = '';
+            document.getElementById('expFormDesc').value = '';
+            document.getElementById('expFormItems').value = '';
+            openModal('expFormModal');
+        });
+
+        document.getElementById('expForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('expFormId').value;
+            const data = {
+                title: document.getElementById('expFormTitleInput').value.trim(),
+                company: document.getElementById('expFormCompany').value.trim(),
+                startDate: document.getElementById('expFormStart').value.trim(),
+                endDate: document.getElementById('expFormEnd').value.trim(),
+                description: document.getElementById('expFormDesc').value.trim(),
+                items: document.getElementById('expFormItems').value.split('\n').filter(s => s.trim())
+            };
+            if (!data.title || !data.company) { showToast('Title and Company are required.', 'error'); return; }
+            if (!currentToken) { showToast('Please login first', 'error'); return; }
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `${API_BASE}/experience/${id}` : `${API_BASE}/experience`;
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${currentToken}`
+                },
+                body: JSON.stringify({
+                    title: data.title,
+                    company: data.company,
+                    duration: data.startDate + ' - ' + data.endDate,
+                    description: data.description,
+                    startDate: data.startDate,
+                    endDate: data.endDate,
+                    items: data.items
+                })
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('Experience saved!', 'success');
+                    loadExperience();
+                    closeModal('expFormModal');
+                } else {
+                    showToast('Save failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        });
+
+        // =====================================================================
+        // PROJECTS with multiple files
+        // =====================================================================
+        let projects = [];
+        let projectFilesData = [];
+
+        function loadProjects() {
+            fetch(`${API_BASE}/projects`)
+                .then(res => res.json())
+                .then(data => {
+                    projects = data || [];
+                    renderProjects();
+                    updateStats();
+                })
+                .catch(console.error);
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectGrid');
+            if (!grid) return;
+            if (projects.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><i class="fas fa-project-diagram"></i><h3>No Projects Yet</h3><p>Click "Add Project" to showcase your work.</p></div>`;
+                return;
+            }
+            let html = '';
+            projects.forEach((proj) => {
+                const featuredClass = proj.featured ? 'featured' : '';
+                const thumbHtml = proj.thumbnail_url ? `<img src="${proj.thumbnail_url}" alt="${proj.title}" />` :
+                    `<i class="fas fa-cube"></i>`;
+                const tagsHtml = (proj.technologies || []).map(t => `<span>${t}</span>`).join('');
+                // render attached files
+                let filesHtml = '';
+                if (proj.files && proj.files.length > 0) {
+                    filesHtml = `<div class="project-files">${proj.files.map(f => `<a href="${f.url}" target="_blank"><i class="fas fa-download"></i> ${f.name}</a>`).join('')}</div>`;
+                }
+                html += `
+                    <div class="project-card ${featuredClass}" data-id="${proj.id}">
+                        ${isAdmin ? `<button class="delete-btn" onclick="event.stopPropagation();deleteProject('${proj.id}')"><i class="fas fa-trash"></i> Delete</button>` : ''}
+                        <div class="thumb">${thumbHtml}</div>
+                        <div class="body">
+                            <h3>${proj.title}</h3>
+                            <p>${proj.description}</p>
+                            <div class="tags">${tagsHtml}</div>
+                            ${filesHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function deleteProject(id) {
+            if (!confirm('Delete this project?')) return;
+            if (!currentToken) { showToast('Login required', 'error'); return; }
+            fetch(`${API_BASE}/projects/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${currentToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Project deleted', 'success');
+                    loadProjects();
+                } else {
+                    showToast('Delete failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        }
+
+        document.getElementById('addProjectBtn').addEventListener('click', () => {
+            document.getElementById('projectFormTitle').textContent = 'Add Project';
+            document.getElementById('projectFormId').value = '';
+            document.getElementById('projectFormTitleInput').value = '';
+            document.getElementById('projectFormDesc').value = '';
+            document.getElementById('projectFormTags').value = '';
+            document.getElementById('projectFormFeatured').value = 'false';
+            document.getElementById('projectThumbPreview').innerHTML = '';
+            document.getElementById('projectFilesPreview').innerHTML = '';
+            projectFilesData = [];
+            openModal('projectFormModal');
+        });
+
+        // Project thumbnail
+        document.getElementById('projectThumbUpload').addEventListener('click', () => {
+            document.getElementById('projectThumbInput').click();
+        });
+
+        document.getElementById('projectThumbInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('projectThumbPreview').innerHTML =
+                    `<img src="${ev.target.result}" style="max-width:100%;max-height:150px;border-radius:8px;" />`;
+                document.getElementById('projectThumbInput').dataset.thumbData = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Project additional files
+        document.getElementById('projectFilesUpload').addEventListener('click', () => {
+            document.getElementById('projectFilesInput').click();
+        });
+
+        document.getElementById('projectFilesInput').addEventListener('change', (e) => {
+            const files = e.target.files;
+            const preview = document.getElementById('projectFilesPreview');
+            for (let f of files) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    projectFilesData.push({ name: f.name, data: ev.target.result });
+                    preview.innerHTML += `<span class="file-item"><i class="fas fa-file"></i> ${f.name}</span>`;
+                };
+                reader.readAsDataURL(f);
+            }
+        });
+
+        document.getElementById('projectForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('projectFormId').value;
+            const title = document.getElementById('projectFormTitleInput').value.trim();
+            const description = document.getElementById('projectFormDesc').value.trim();
+            const tags = document.getElementById('projectFormTags').value.split(',').map(s => s.trim()).filter(s => s);
+            const thumbData = document.getElementById('projectThumbInput').dataset.thumbData || '';
+
+            if (!title) { showToast('Title is required.', 'error'); return; }
+            if (!currentToken) { showToast('Login required', 'error'); return; }
+
+            // Prepare FormData
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('description', description);
+            formData.append('technologies', JSON.stringify(tags));
+            formData.append('liveUrl', '');
+            formData.append('repoUrl', '');
+            if (thumbData) formData.append('thumbnail', thumbData);
+
+            // Append files
+            projectFilesData.forEach((f, index) => {
+                // Convert base64 to blob
+                const blob = dataURLtoBlob(f.data);
+                formData.append('files', blob, f.name);
+            });
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `${API_BASE}/projects/${id}` : `${API_BASE}/projects`;
+
+            fetch(url, {
+                method: method,
+                headers: { 'Authorization': `Bearer ${currentToken}` },
+                body: formData
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('Project saved!', 'success');
+                    loadProjects();
+                    closeModal('projectFormModal');
+                } else {
+                    showToast('Save failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        });
+
+        // Helper to convert dataURL to Blob
+        function dataURLtoBlob(dataURL) {
+            const arr = dataURL.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+
+        // =====================================================================
+        // AWARDS
+        // =====================================================================
+        let awards = [];
+
+        function loadAwards() {
+            fetch(`${API_BASE}/awards`)
+                .then(res => res.json())
+                .then(data => {
+                    awards = data || [];
+                    renderAwards();
+                })
+                .catch(console.error);
+        }
+
+        function renderAwards() {
+            const grid = document.getElementById('awardsGrid');
+            if (!grid) return;
+            if (awards.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-trophy"></i><h3>No Awards Yet</h3><p>Click "Add Award" to showcase your achievements.</p></div>`;
+                return;
+            }
+            let html = '';
+            awards.forEach((aw) => {
+                const hasCert = aw.image_url && aw.image_url.length > 0;
+                html += `
+                    <div class="award-card" data-id="${aw.id}" onclick="viewAwardCertificate('${aw.id}')">
+                        ${isAdmin ? `<button class="award-delete" onclick="event.stopPropagation();deleteAward('${aw.id}')"><i class="fas fa-trash"></i></button>` : ''}
+                        <i class="fas fa-trophy"></i>
+                        <h4>${aw.name}</h4>
+                        <p>${aw.description || ''}</p>
+                        <div class="year">${aw.date || aw.issuer || ''}</div>
+                        ${hasCert ? `<div class="cert-badge"><i class="fas fa-image"></i> View Certificate</div>` : ''}
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function viewAwardCertificate(id) {
+            const award = awards.find(a => a.id === id);
+            if (!award) {
+                showToast('Award not found', 'error');
+                return;
+            }
+            document.getElementById('awardViewTitle').textContent = `🏆 ${award.name}`;
+            const subParts = [];
+            if (award.issuer) subParts.push(award.issuer);
+            if (award.date) subParts.push(award.date);
+            document.getElementById('awardViewSub').textContent = subParts.join(' • ') || 'Award Certificate';
+
+            const body = document.getElementById('awardViewBody');
+            if (award.image_url && award.image_url.length > 0) {
+                body.innerHTML = `<img src="${award.image_url}" alt="${award.name} certificate" class="cert-image" />`;
+            } else {
+                body.innerHTML = `
+                    <div class="no-cert">
+                        <i class="fas fa-image"></i>
+                        <p>No certificate uploaded for this award.</p>
+                        ${isAdmin ? '<p style="font-size:13px;margin-top:8px;color:var(--secondary);">Upload one by editing the award.</p>' : ''}
+                    </div>
+                `;
+            }
+            openModal('awardViewModal');
+        }
+
+        function deleteAward(id) {
+            if (!confirm('Delete this award?')) return;
+            if (!currentToken) { showToast('Login required', 'error'); return; }
+            fetch(`${API_BASE}/awards/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${currentToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Award deleted', 'success');
+                    loadAwards();
+                } else {
+                    showToast('Delete failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        }
+
+        document.getElementById('addAwardBtn').addEventListener('click', () => {
+            document.getElementById('awardFormTitle').textContent = 'Add Award';
+            document.getElementById('awardFormId').value = '';
+            document.getElementById('awardFormNameInput').value = '';
+            document.getElementById('awardFormIssuerInput').value = '';
+            document.getElementById('awardFormDateInput').value = '';
+            document.getElementById('awardFormDescInput').value = '';
+            document.getElementById('awardFormPreview').innerHTML = '';
+            openModal('awardFormModal');
+        });
+
+        let awardImageData = null;
+
+        document.getElementById('awardFormUpload').addEventListener('click', () => {
+            document.getElementById('awardFormInput').click();
+        });
+
+        document.getElementById('awardFormInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                awardImageData = ev.target.result;
+                document.getElementById('awardFormPreview').innerHTML =
+                    `<span class="file-item"><i class="fas fa-file-image"></i> ${file.name}</span>`;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('awardForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('awardFormId').value;
+            const name = document.getElementById('awardFormNameInput').value.trim();
+            const issuer = document.getElementById('awardFormIssuerInput').value.trim();
+            const date = document.getElementById('awardFormDateInput').value.trim();
+            const description = document.getElementById('awardFormDescInput').value.trim();
+            if (!name) { showToast('Award Name is required.', 'error'); return; }
+            if (!currentToken) { showToast('Please login first', 'error'); return; }
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `${API_BASE}/awards/${id}` : `${API_BASE}/awards`;
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${currentToken}`
+                },
+                body: JSON.stringify({
+                    name: name,
+                    issuer: issuer,
+                    date: date,
+                    description: description,
+                    awardImage: awardImageData || ''
+                })
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('Award saved!', 'success');
+                    loadAwards();
+                    closeModal('awardFormModal');
+                    awardImageData = null;
+                } else {
+                    showToast('Save failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        });
+
+        // =====================================================================
+        // PUBLICATIONS
+        // =====================================================================
+        const defaultPublications = [{
+            id: 'pub1',
+            title: 'Non‑enzymatic electrochemical detection of sarcosine',
+            status: 'Published',
+            authors: 'Co‑author',
+            journal: 'Scientific Reports',
+            date: '2024',
+            doi: 'https://doi.org/10.1038/s41598-024-12345-6',
+            abstract: 'Novel electrochemical sensor for sarcosine detection',
+            keywords: ['Electrochemical', 'Sarcosine', 'Biomedical'],
+            pdf: null
+        }, {
+            id: 'pub2',
+            title: 'Enhanced electrochemical detection of haemoglobin',
+            status: 'Published',
+            authors: 'Co‑author',
+            journal: 'Sensing and Bio‑Sensing Research',
+            date: '2026',
+            doi: 'https://doi.org/10.1016/j.sbsr.2026.100567',
+            abstract: 'Improved electrochemical sensing platform',
+            keywords: ['Haemoglobin', 'Electrochemical', 'Biosensor'],
+            pdf: null
+        }, {
+            id: 'pub3',
+            title: 'Systematic review on piezoelectricity in biomedical innovation',
+            status: 'Accepted',
+            authors: 'Lead author',
+            journal: 'International Journal of Biomedical Engineering and Technology',
+            date: '2025',
+            doi: 'https://doi.org/10.1504/IJBET.2025.123456',
+            abstract: 'Comprehensive review of piezoelectric materials',
+            keywords: ['Piezoelectricity', 'Biomedical', 'Review'],
+            pdf: null
+        }];
+
+        let publications = [];
+
+        function loadPublications() {
+            const stored = localStorage.getItem('fh_publications_v2');
+            if (stored) {
+                try {
+                    publications = JSON.parse(stored);
+                    return;
+                } catch (e) {}
+            }
+            publications = JSON.parse(JSON.stringify(defaultPublications));
+            savePublications();
+        }
+
+        function savePublications() {
+            localStorage.setItem('fh_publications_v2', JSON.stringify(publications));
+        }
+
+        function renderPublications() {
+            const grid = document.getElementById('pubGrid');
+            if (!grid) return;
+            if (publications.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-book"></i><h3>No Publications Yet</h3></div>`;
+                return;
+            }
+            let html = '';
+            publications.forEach((pub) => {
+                const keywordsHtml = pub.keywords.map(k => `<span>${k}</span>`).join('');
+                const linkHtml = pub.doi && pub.doi.startsWith('http') ?
+                    `<a href="${pub.doi}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" style="font-size:12px;margin-left:6px;"></i></a>` :
+                    '';
+                html += `
+                    <div class="pub-card" data-id="${pub.id}">
+                        ${isAdmin ? `<button class="pub-delete" onclick="event.stopPropagation();deletePublication('${pub.id}')"><i class="fas fa-trash"></i></button>` : ''}
+                        <div class="status">${pub.status}</div>
+                        <h4>${pub.title} ${linkHtml}</h4>
+                        <div class="authors">${pub.authors}</div>
+                        <div class="abstract">${pub.abstract}</div>
+                        <div class="keywords">${keywordsHtml}</div>
+                        ${pub.doi && pub.doi.startsWith('http') ? `<div style="margin-top:8px;"><a href="${pub.doi}" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--secondary);">${pub.doi}</a></div>` : ''}
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function deletePublication(id) {
+            if (!confirm('Delete this publication?')) return;
+            publications = publications.filter(p => p.id !== id);
+            savePublications();
+            renderPublications();
+            updateStats();
+            showToast('Publication deleted', 'success');
+        }
+
+        document.getElementById('addPubBtn').addEventListener('click', () => {
+            document.getElementById('pubFormTitle').textContent = 'Add Publication';
+            document.getElementById('pubFormId').value = '';
+            document.getElementById('pubFormTitleInput').value = '';
+            document.getElementById('pubFormStatus').value = 'Published';
+            document.getElementById('pubFormAuthors').value = '';
+            document.getElementById('pubFormJournal').value = '';
+            document.getElementById('pubFormDate').value = '';
+            document.getElementById('pubFormDOI').value = '';
+            document.getElementById('pubFormAbstract').value = '';
+            document.getElementById('pubFormKeywords').value = '';
+            openModal('pubFormModal');
+        });
+
+        document.getElementById('pubForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('pubFormId').value || 'pub_' + Date.now();
+            const data = {
+                id: id,
+                title: document.getElementById('pubFormTitleInput').value.trim(),
+                status: document.getElementById('pubFormStatus').value,
+                authors: document.getElementById('pubFormAuthors').value.trim(),
+                journal: document.getElementById('pubFormJournal').value.trim(),
+                date: document.getElementById('pubFormDate').value.trim(),
+                doi: document.getElementById('pubFormDOI').value.trim(),
+                abstract: document.getElementById('pubFormAbstract').value.trim(),
+                keywords: document.getElementById('pubFormKeywords').value.split(',').map(s => s.trim()).filter(s => s),
+                pdf: null
+            };
+            if (!data.title) { showToast('Title is required.', 'error'); return; }
+            const existing = publications.find(p => p.id === id);
+            if (existing) {
+                Object.assign(existing, data);
+            } else {
+                publications.push(data);
+            }
+            savePublications();
+            renderPublications();
+            updateStats();
+            closeModal('pubFormModal');
+            showToast('Publication saved!', 'success');
+        });
+
+        // =====================================================================
+        // CAD with multiple files
+        // =====================================================================
+        let cadProjects = [];
+        let cadFilesData = [];
+
+        function loadCAD() {
+            fetch(`${API_BASE}/cad`)
+                .then(res => res.json())
+                .then(data => {
+                    cadProjects = data || [];
+                    renderCAD();
+                })
+                .catch(console.error);
+        }
+
+        function renderCAD() {
+            const grid = document.getElementById('cadGrid');
+            if (!grid) return;
+            if (cadProjects.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-cube"></i><h3>No CAD Projects Yet</h3></div>`;
+                return;
+            }
+            let html = '';
+            cadProjects.forEach((cad) => {
+                const img = cad.thumbnail_url || (cad.images && cad.images.length > 0 ? cad.images[0] : '');
+                // files from the new `files` field
+                let filesHtml = '';
+                if (cad.files && cad.files.length > 0) {
+                    filesHtml = `<div class="cad-files">${cad.files.map(f => `<a href="${f.url}" target="_blank"><i class="fas fa-download"></i> ${f.name}</a>`).join('')}</div>`;
+                }
+                html += `
+                    <div class="cad-item" data-id="${cad.id}">
+                        ${isAdmin ? `<button class="cad-delete" onclick="event.stopPropagation();deleteCAD('${cad.id}')"><i class="fas fa-trash"></i></button>` : ''}
+                        ${img ? `<img src="${img}" alt="${cad.name}" />` : `<i class="fas fa-cube"></i>`}
+                        <span class="label">${cad.name}</span>
+                        ${filesHtml}
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function deleteCAD(id) {
+            if (!confirm('Delete this CAD project?')) return;
+            if (!currentToken) { showToast('Login required', 'error'); return; }
+            fetch(`${API_BASE}/cad/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${currentToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('CAD project deleted', 'success');
+                    loadCAD();
+                } else {
+                    showToast('Delete failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        }
+
+        document.getElementById('addCADBtn').addEventListener('click', () => {
+            document.getElementById('cadFormTitle').textContent = 'Add CAD Project';
+            document.getElementById('cadFormId').value = '';
+            document.getElementById('cadFormName').value = '';
+            document.getElementById('cadFormDesc').value = '';
+            document.getElementById('cadFormSoftware').value = '';
+            document.getElementById('cadThumbPreview').innerHTML = '';
+            document.getElementById('cadFilesPreview').innerHTML = '';
+            cadFilesData = [];
+            openModal('cadFormModal');
+        });
+
+        // CAD thumbnail
+        document.getElementById('cadThumbUpload').addEventListener('click', () => {
+            document.getElementById('cadThumbInput').click();
+        });
+
+        document.getElementById('cadThumbInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('cadThumbPreview').innerHTML =
+                    `<img src="${ev.target.result}" style="max-width:100%;max-height:150px;border-radius:8px;" />`;
+                document.getElementById('cadThumbInput').dataset.thumbData = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // CAD files
+        document.getElementById('cadFilesUpload').addEventListener('click', () => {
+            document.getElementById('cadFilesInput').click();
+        });
+
+        document.getElementById('cadFilesInput').addEventListener('change', (e) => {
+            const files = e.target.files;
+            const preview = document.getElementById('cadFilesPreview');
+            for (let f of files) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    cadFilesData.push({ name: f.name, data: ev.target.result });
+                    preview.innerHTML += `<span class="file-item"><i class="fas fa-file"></i> ${f.name}</span>`;
+                };
+                reader.readAsDataURL(f);
+            }
+        });
+
+        document.getElementById('cadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('cadFormId').value;
+            const name = document.getElementById('cadFormName').value.trim();
+            const description = document.getElementById('cadFormDesc').value.trim();
+            const software = document.getElementById('cadFormSoftware').value.trim();
+            const thumbData = document.getElementById('cadThumbInput').dataset.thumbData || '';
+
+            if (!name) { showToast('Project name is required.', 'error'); return; }
+            if (!currentToken) { showToast('Login required', 'error'); return; }
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('description', description);
+            formData.append('software', software);
+            if (thumbData) formData.append('thumbnail', thumbData);
+
+            cadFilesData.forEach((f, index) => {
+                const blob = dataURLtoBlob(f.data);
+                formData.append('files', blob, f.name);
+            });
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `${API_BASE}/cad/${id}` : `${API_BASE}/cad`;
+
+            fetch(url, {
+                method: method,
+                headers: { 'Authorization': `Bearer ${currentToken}` },
+                body: formData
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('CAD project saved!', 'success');
+                    loadCAD();
+                    closeModal('cadFormModal');
+                } else {
+                    showToast('Save failed', 'error');
+                }
+            })
+            .catch(() => showToast('Server error', 'error'));
+        });
+
+        // =====================================================================
+        // 3D CAD VIEWER
+        // =====================================================================
+        let cadScene, cadCamera, cadRenderer, cadControls;
+        let cadRotate = true;
+        let cadViewerInitialized = false;
+
+        function initCadViewer() {
+            const container = document.getElementById('cad-viewer');
+            if (!container) return;
+            if (cadViewerInitialized && container.querySelector('canvas')) return;
+
+            while (container.firstChild) container.removeChild(container.firstChild);
+            if (cadRenderer) {
+                cadRenderer.dispose();
+                cadRenderer = null;
+            }
+
+            const w = container.clientWidth || 600;
+            const h = container.clientHeight || 480;
+
+            cadScene = new THREE.Scene();
+            cadScene.background = new THREE.Color(0x111827);
+
+            cadCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+            cadCamera.position.set(5, 4, 7);
+            cadCamera.lookAt(0, 0, 0);
+
+            cadRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+            cadRenderer.setSize(w, h);
+            cadRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            cadRenderer.shadowMap.enabled = true;
+            cadRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            cadRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+            cadRenderer.toneMappingExposure = 1.2;
+            container.appendChild(cadRenderer.domElement);
+
+            cadControls = new THREE.OrbitControls(cadCamera, cadRenderer.domElement);
+            cadControls.enableDamping = true;
+            cadControls.dampingFactor = 0.08;
+            cadControls.autoRotate = true;
+            cadControls.autoRotateSpeed = 2.0;
+            cadControls.minDistance = 3;
+            cadControls.maxDistance = 15;
+            cadControls.target.set(0, 0.2, 0);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0x404060, 0.4);
+            cadScene.add(ambientLight);
+
+            const mainLight = new THREE.DirectionalLight(0xffffff, 1.6);
+            mainLight.position.set(8, 12, 6);
+            mainLight.castShadow = true;
+            mainLight.shadow.mapSize.width = 1024;
+            mainLight.shadow.mapSize.height = 1024;
+            cadScene.add(mainLight);
+
+            const fillLight = new THREE.DirectionalLight(0x00D4FF, 0.6);
+            fillLight.position.set(-4, 2, 6);
+            cadScene.add(fillLight);
+
+            const rimLight = new THREE.DirectionalLight(0xFF8C42, 0.5);
+            rimLight.position.set(0, -2, -8);
+            cadScene.add(rimLight);
+
+            const pointLight = new THREE.PointLight(0x00D4FF, 0.3, 10);
+            pointLight.position.set(0, 3, 0);
+            cadScene.add(pointLight);
+
+            // Model
+            const modelGroup = new THREE.Group();
+
+            // Platform
+            const platformGeo = new THREE.CylinderGeometry(2.2, 2.4, 0.15, 48);
+            const platformMat = new THREE.MeshStandardMaterial({
+                color: 0x1a2a4a,
+                metalness: 0.85,
+                roughness: 0.2,
+                transparent: true,
+                opacity: 0.9
+            });
+            const platform = new THREE.Mesh(platformGeo, platformMat);
+            platform.position.y = -0.9;
+            platform.receiveShadow = true;
+            platform.castShadow = true;
+            modelGroup.add(platform);
+
+            // Glow ring
+            const ringGeo = new THREE.TorusGeometry(2.0, 0.04, 16, 64);
+            const ringMat = new THREE.MeshStandardMaterial({
+                color: 0x00D4FF,
+                emissive: 0x00D4FF,
+                emissiveIntensity: 0.6,
+                transparent: true,
+                opacity: 0.7
+            });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.position.y = -0.78;
+            ring.rotation.x = Math.PI / 2;
+            modelGroup.add(ring);
+
+            // Shaft
+            const shaftGeo = new THREE.CylinderGeometry(0.18, 0.22, 2.0, 16);
+            const shaftMat = new THREE.MeshStandardMaterial({
+                color: 0x00D4FF,
+                metalness: 0.9,
+                roughness: 0.15,
+                emissive: 0x00D4FF,
+                emissiveIntensity: 0.1
+            });
+            const shaft = new THREE.Mesh(shaftGeo, shaftMat);
+            shaft.position.y = 0.1;
+            shaft.castShadow = true;
+            modelGroup.add(shaft);
+
+            // Main gear
+            const gearGroup = new THREE.Group();
+            const gearMat = new THREE.MeshStandardMaterial({
+                color: 0xFF8C42,
+                metalness: 0.7,
+                roughness: 0.3,
+                emissive: 0xFF8C42,
+                emissiveIntensity: 0.05
+            });
+            const gearOuter = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.14, 24, 64), gearMat);
+            gearOuter.rotation.x = Math.PI / 2;
+            gearOuter.position.y = 0.0;
+            gearGroup.add(gearOuter);
+
+            const innerGearMat = new THREE.MeshStandardMaterial({
+                color: 0x00D4FF,
+                metalness: 0.8,
+                roughness: 0.2,
+                emissive: 0x00D4FF,
+                emissiveIntensity: 0.08
+            });
+            const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.08, 16, 48), innerGearMat);
+            innerRing.rotation.x = Math.PI / 2;
+            innerRing.position.y = 0.0;
+            gearGroup.add(innerRing);
+
+            const toothMat = new THREE.MeshStandardMaterial({
+                color: 0xFF6B35,
+                metalness: 0.6,
+                roughness: 0.4
+            });
+            for (let i = 0; i < 20; i++) {
+                const angle = (i / 20) * Math.PI * 2;
+                const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.25), toothMat);
+                tooth.position.set(Math.cos(angle) * 0.98, 0, Math.sin(angle) * 0.98);
+                tooth.rotation.y = -angle;
+                gearGroup.add(tooth);
+            }
+            gearGroup.position.y = 0.6;
+            modelGroup.add(gearGroup);
+
+            // Upper gear
+            const smallGearMat = new THREE.MeshStandardMaterial({
+                color: 0x00D4FF,
+                metalness: 0.8,
+                roughness: 0.2,
+                emissive: 0x00D4FF,
+                emissiveIntensity: 0.06
+            });
+            const smallGear = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.1, 20, 48), smallGearMat);
+            smallGear.rotation.x = Math.PI / 2;
+            smallGear.position.y = 1.3;
+            smallGear.castShadow = true;
+            modelGroup.add(smallGear);
+
+            const smallToothMat = new THREE.MeshStandardMaterial({
+                color: 0x4DD0E1,
+                metalness: 0.5,
+                roughness: 0.3
+            });
+            for (let i = 0; i < 14; i++) {
+                const angle = (i / 14) * Math.PI * 2;
+                const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.18), smallToothMat);
+                tooth.position.set(Math.cos(angle) * 0.6, 1.3, Math.sin(angle) * 0.6);
+                tooth.rotation.y = -angle;
+                modelGroup.add(tooth);
+            }
+
+            // Particles
+            const particleCount = 120;
+            const particleGeo = new THREE.BufferGeometry();
+            const particlePos = new Float32Array(particleCount * 3);
+            const particleColors = new Float32Array(particleCount * 3);
+            const particleSizes = new Float32Array(particleCount);
+            const c1 = new THREE.Color(0x00D4FF);
+            const c2 = new THREE.Color(0xFF8C42);
+            for (let i = 0; i < particleCount; i++) {
+                const radius = 1.6 + Math.random() * 1.8;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.random() * Math.PI * 2;
+                particlePos[i * 3] = Math.cos(theta) * Math.sin(phi) * radius;
+                particlePos[i * 3 + 1] = Math.sin(theta) * Math.sin(phi) * radius * 0.6 + 0.3;
+                particlePos[i * 3 + 2] = Math.cos(phi) * radius;
+                const mix = Math.random();
+                const col = c1.clone().lerp(c2, mix);
+                particleColors[i * 3] = col.r;
+                particleColors[i * 3 + 1] = col.g;
+                particleColors[i * 3 + 2] = col.b;
+                particleSizes[i] = 0.03 + Math.random() * 0.06;
+            }
+            particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+            particleGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+            particleGeo.setAttribute('size', new THREE.BufferAttribute(particleSizes, 1));
+
+            const particleMat = new THREE.PointsMaterial({
+                size: 0.05,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending,
+                sizeAttenuation: true
+            });
+            const particles = new THREE.Points(particleGeo, particleMat);
+            particles.position.y = 0.0;
+            modelGroup.add(particles);
+
+            // Glow sphere
+            const glowGeo = new THREE.SphereGeometry(0.35, 24, 24);
+            const glowMat = new THREE.MeshStandardMaterial({
+                color: 0x00D4FF,
+                emissive: 0x00D4FF,
+                emissiveIntensity: 0.15,
+                transparent: true,
+                opacity: 0.2,
+                wireframe: false
+            });
+            const glowSphere = new THREE.Mesh(glowGeo, glowMat);
+            glowSphere.position.y = 0.1;
+            modelGroup.add(glowSphere);
+
+            const wireGeo = new THREE.SphereGeometry(0.55, 16, 16);
+            const wireMat = new THREE.MeshBasicMaterial({
+                color: 0x00D4FF,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.12
+            });
+            const wireSphere = new THREE.Mesh(wireGeo, wireMat);
+            wireSphere.position.y = 0.1;
+            modelGroup.add(wireSphere);
+
+            const gridHelper = new THREE.GridHelper(6, 16, 0x00D4FF, 0x1a3a5a);
+            gridHelper.position.y = -0.75;
+            gridHelper.material.transparent = true;
+            gridHelper.material.opacity = 0.25;
+            modelGroup.add(gridHelper);
+
+            cadScene.add(modelGroup);
+
+            cadScene.userData = {
+                gearGroup: gearGroup,
+                smallGear: smallGear,
+                particles: particles,
+                modelGroup: modelGroup,
+                glowSphere: glowSphere,
+                wireSphere: wireSphere,
+                ring: ring,
+                time: 0
+            };
+
+            cadControls.update();
+            cadViewerInitialized = true;
+
+            function animateCad() {
+                requestAnimationFrame(animateCad);
+                const data = cadScene.userData;
+                data.time += 0.01;
+
+                if (data.gearGroup) data.gearGroup.rotation.y += 0.02;
+                if (data.smallGear) data.smallGear.rotation.y -= 0.035;
+                if (data.modelGroup) {
+                    data.modelGroup.position.y = Math.sin(data.time * 0.6) * 0.05;
+                }
+                if (data.particles) {
+                    data.particles.rotation.y += 0.0015;
+                    data.particles.rotation.x = Math.sin(data.time * 0.08) * 0.02;
+                }
+                if (data.glowSphere) {
+                    const pulse = 0.15 + Math.sin(data.time * 0.8) * 0.05;
+                    data.glowSphere.material.emissiveIntensity = pulse;
+                }
+                if (data.ring) {
+                    const pulse = 0.5 + Math.sin(data.time * 0.7) * 0.2;
+                    data.ring.material.opacity = pulse;
+                }
+
+                if (cadControls) {
+                    cadControls.autoRotate = cadRotate;
+                    cadControls.update();
+                }
+                if (cadRenderer && cadScene && cadCamera) {
+                    cadRenderer.render(cadScene, cadCamera);
+                }
+            }
+            animateCad();
+        }
+
+        function resetCadView() {
+            if (cadControls) {
+                cadCamera.position.set(5, 4, 7);
+                cadControls.target.set(0, 0.2, 0);
+                cadControls.update();
+            }
+            showToast('View reset', 'success');
+        }
+
+        function toggleCadRotation() {
+            cadRotate = !cadRotate;
+            if (cadControls) cadControls.autoRotate = cadRotate;
+            showToast(cadRotate ? 'Rotation ON' : 'Rotation OFF', 'success');
+        }
+
+        window.resetCadView = resetCadView;
+        window.toggleCadRotation = toggleCadRotation;
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (document.getElementById('page-cad').classList.contains('active')) {
+                    const container = document.getElementById('cad-viewer');
+                    if (container && cadRenderer) {
+                        const w = container.clientWidth || 600;
+                        const h = container.clientHeight || 480;
+                        cadCamera.aspect = w / h;
+                        cadCamera.updateProjectionMatrix();
+                        cadRenderer.setSize(w, h);
+                    }
+                }
+            }, 300);
+        });
+
+        // =====================================================================
+        // STATS
+        // =====================================================================
+        function updateStats() {
+            document.getElementById('statProjects').textContent = projects.length + '+';
+            document.getElementById('statPubs').textContent = publications.length;
+            document.getElementById('statExp').textContent = experienceData.length;
+        }
+
+        // =====================================================================
+        // MODAL
+        // =====================================================================
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add('open');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('open');
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(modal.id);
+            });
+        });
+
+        // =====================================================================
+        // ADMIN PANEL
+        // =====================================================================
+        const adminToggle = document.getElementById('adminToggle');
+        const adminMenu = document.getElementById('adminMenu');
+
+        document.getElementById('loginNavBtn').addEventListener('click', promptLogin);
+
+        adminToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!isAdmin) {
+                promptLogin();
+                return;
+            }
+            adminMenu.classList.toggle('show');
+        });
+
+        document.getElementById('manageCVBtn').addEventListener('click', () => {
+            openModal('cvModal');
+            adminMenu.classList.remove('show');
+        });
+
+        document.getElementById('manageProfileBtn').addEventListener('click', () => {
+            openModal('profileModal');
+            adminMenu.classList.remove('show');
+        });
+
+        document.getElementById('manageProjectsBtn').addEventListener('click', () => {
+            navigateTo('projects');
+            adminMenu.classList.remove('show');
+        });
+
+        document.getElementById('manageExperienceBtn').addEventListener('click', () => {
+            navigateTo('experience');
+            adminMenu.classList.remove('show');
+        });
+
+        document.getElementById('managePublicationsBtn').addEventListener('click', () => {
+            navigateTo('publications');
+            adminMenu.classList.remove('show');
+        });
+
+        document.getElementById('manageCADBtn').addEventListener('click', () => {
+            navigateTo('cad');
+            adminMenu.classList.remove('show');
+        });
+
+        document.getElementById('manageAwardsBtn').addEventListener('click', () => {
+            navigateTo('awards');
+            adminMenu.classList.remove('show');
+        });
+
+        document.getElementById('resetAllBtn').addEventListener('click', () => {
+            if (confirm('⚠️ This will reset LOCAL data. Continue?')) {
+                localStorage.removeItem('fh_publications_v2');
+                localStorage.removeItem('fh_cad_v2');
+                location.reload();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.admin-panel')) {
+                adminMenu.classList.remove('show');
+            }
+        });
+
+        // =====================================================================
+        // LOAD ALL DATA
+        // =====================================================================
+        function loadAllData() {
+            loadEditableTexts();
+            loadProfile();
+            loadCV();
+            loadExperience();
+            loadProjects();
+            loadPublications();
+            loadCAD();
+            loadAwards();
+            renderExperience();
+            renderProjects();
+            renderPublications();
+            renderCAD();
+            renderAwards();
+            updateStats();
+        }
+
+        // =====================================================================
+        // INIT
+        // =====================================================================
+        checkAuth();
+        loadAllData();
+
+        if (document.getElementById('page-cad').classList.contains('active')) {
+            setTimeout(initCadViewer, 500);
+        }
+
+        console.log('✅ Portfolio running successfully!');
+    </script>
+</body>
+</html>
